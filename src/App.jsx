@@ -5,6 +5,7 @@ import Register from './pages/Register';
 import UserDashboard from './pages/UserDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import Unauthorized from './pages/Unauthorized';
+import VotingHistory from './pages/VotingHistory';
 
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
@@ -39,8 +40,9 @@ function App() {
       <Route path="/unauthorized" element={<Unauthorized />} />
 
       <Route element={<ProtectedRoute allowedRoles={['USER']} />}>
-        <Route path="/user/dashboard" element={<UserDashboard />} />
-      </Route>
+  <Route path="/user/dashboard" element={<UserDashboard />} />
+  <Route path="/user/history" element={<VotingHistory />} />
+</Route>
 
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
         <Route path="/admin/dashboard" element={<AdminDashboard />} />

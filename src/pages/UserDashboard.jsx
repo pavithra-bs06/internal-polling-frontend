@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import { Link } from 'react-router-dom';
 
 function UserDashboard() {
   const { user, logout } = useAuth();
@@ -88,11 +89,14 @@ function UserDashboard() {
 
   return (
     <div>
-      <header>
-        <h1>User Dashboard</h1>
-        <p>Welcome, {user?.name}!</p>
-        <button onClick={handleLogout}>Logout</button>
-      </header>
+     <header>
+  <h1>User Dashboard</h1>
+  <p>Welcome, {user?.name}!</p>
+
+  <Link to="/user/history">My Voting History</Link>
+
+  <button onClick={handleLogout}>Logout</button>
+</header>
 
       <hr />
 
